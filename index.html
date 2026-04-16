@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conversa AI | Minimal Chatbot Platform</title>
+  <meta
+    name="description"
+    content="A minimal landing page for an AI chatbot platform with a conversational preview, streaming response demo, feature cards, integrations, and a prominent call to action."
+  >
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #efedf2;
+      --bg-deep: #e6e1ea;
+      --surface: rgba(255, 255, 255, 0.76);
+      --surface-strong: #ffffff;
+      --surface-soft: #f7f4fb;
+      --text: #14111a;
+      --muted: #6d6679;
+      --border: rgba(78, 66, 105, 0.12);
+      --accent: #7757ff;
+      --accent-strong: #6134ff;
+      --accent-soft: rgba(119, 87, 255, 0.12);
+      --accent-glow: rgba(119, 87, 255, 0.22);
+      --shadow-lg: 0 26px 80px rgba(27, 20, 40, 0.12);
+      --shadow-md: 0 16px 42px rgba(27, 20, 40, 0.08);
+      --radius-xl: 32px;
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --radius-sm: 14px;
+      --max-width: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Manrope", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(119, 87, 255, 0.14), transparent 28%),
+        radial-gradient(circle at 84% 8%, rgba(255, 255, 255, 0.9), transparent 18%),
+        linear-gradient(180deg, #f6f3fb 0%, var(--bg) 38%, var(--bg-deep) 100%);
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.35) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.35) 1px, transparent 1px);
+      background-size: 110px 110px;
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.2), transparent 72%);
+      opacity: 0.45;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    .button {
+      cursor: pointer;
+      font: inherit;
+    }
+
+    img,
+    svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .container {
+      width: min(var(--max-width), calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .site-header {
+      padding: 26px 0 8px;
+    }
+
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      font-family: "Sora", sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      font-size: 1.08rem;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, var(--accent) 0%, #b49fff 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 16px 30px rgba(119, 87, 255, 0.22);
+      position: relative;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .brand-mark::before,
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.88);
+    }
+
+    .brand-mark::before {
+      width: 18px;
+      height: 6px;
+      transform: rotate(45deg);
+    }
+
+    .brand-mark::after {
+      width: 6px;
+      height: 18px;
+      transform: rotate(45deg);
+    }
+
+    .header-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 46px;
+      padding: 0 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(97, 52, 255, 0.16);
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--text);
+      font-weight: 700;
+      box-shadow: var(--shadow-md);
+      transition: transform 180ms ease, border-color 180ms ease, background-color 180ms ease;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.02fr 0.98fr;
+      gap: 34px;
+      align-items: center;
+      padding: 34px 0 74px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 42px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.68);
+      color: var(--muted);
+      font-size: 0.92rem;
+      box-shadow: 0 12px 30px rgba(20, 17, 26, 0.04);
+      backdrop-filter: blur(16px);
+    }
+
+    .eyebrow .eyebrow-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 0 6px var(--accent-soft);
+    }
+
+    .hero-copy h1 {
+      margin: 20px 0 18px;
+      max-width: 11ch;
+      font-family: "Sora", sans-serif;
+      font-size: clamp(3.35rem, 7vw, 5.75rem);
+      line-height: 0.92;
+      letter-spacing: -0.07em;
+    }
+
+    .lead {
+      max-width: 60ch;
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.1rem;
+      line-height: 1.72;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 30px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 54px;
+      padding: 0 22px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease, background-color 180ms ease;
+    }
+
+    .button.primary {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-strong) 100%);
+      color: #ffffff;
+      box-shadow: 0 20px 34px rgba(97, 52, 255, 0.28);
+      font-weight: 800;
+    }
+
+    .button.secondary {
+      background: rgba(255, 255, 255, 0.74);
+      border-color: var(--border);
+      color: var(--text);
+      font-weight: 700;
+      box-shadow: 0 18px 28px rgba(20, 17, 26, 0.06);
+    }
+
+    .hero-trust {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .trust-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.66);
+      color: var(--muted);
+      font-size: 0.94rem;
+      backdrop-filter: blur(14px);
+    }
+
+    .trust-item strong {
+      color: var(--text);
+    }
+
+    .hero-visual {
+      position: relative;
+    }
+
+    .preview-badge {
+      position: absolute;
+      top: -16px;
+      right: 24px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 0 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(97, 52, 255, 0.12);
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-md);
+      z-index: 2;
+    }
+
+    .preview-badge::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 0 6px var(--accent-soft);
+    }
+
+    .preview-card {
+      position: relative;
+      padding: 18px;
+      border-radius: var(--radius-xl);
+      border: 1px solid rgba(255, 255, 255, 0.74);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.76) 0%, rgba(255, 255, 255, 0.54) 100%);
+      backdrop-filter: blur(22px);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+
+    .preview-card::after {
+      content: "";
+      position: absolute;
+      inset: auto -18% -42% 34%;
+      height: 210px;
+      background: radial-gradient(circle, rgba(119, 87, 255, 0.18) 0%, transparent 68%);
+      pointer-events: none;
+    }
+
+    .preview-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 16px;
+    }
+
+    .window-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .window-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(69, 58, 93, 0.18);
+    }
+
+    .preview-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .status-pulse {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 0 0 var(--accent-glow);
+      animation: pulse 2s infinite;
+    }
+
+    .chat-panel {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-height: 494px;
+      padding: 18px;
+      border-radius: 26px;
+      background: rgba(255, 255, 255, 0.84);
+      border: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72);
+    }
+
+    .conversation-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      width: fit-content;
+      min-height: 36px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .conversation-label::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .chat-line {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .chat-line.user {
+      justify-content: flex-end;
+    }
+
+    .avatar {
+      width: 38px;
+      height: 38px;
+      flex: 0 0 38px;
+      border-radius: 15px;
+      background: linear-gradient(180deg, rgba(119, 87, 255, 0.14), rgba(119, 87, 255, 0.08));
+      color: var(--accent-strong);
+      display: grid;
+      place-items: center;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .bubble {
+      max-width: 86%;
+      padding: 15px 16px;
+      border-radius: 20px;
+      border: 1px solid transparent;
+      box-shadow: 0 12px 26px rgba(20, 17, 26, 0.04);
+    }
+
+    .bubble p {
+      margin: 0;
+      line-height: 1.65;
+    }
+
+    .bubble.user-bubble {
+      background: #17141f;
+      color: #faf8ff;
+      border-top-right-radius: 8px;
+    }
+
+    .bubble.assistant-bubble {
+      background: #f8f6fc;
+      border-color: rgba(81, 69, 110, 0.09);
+      border-top-left-radius: 8px;
+      min-height: 152px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stream-title {
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .stream-text {
+      min-height: 76px;
+      font-size: 1rem;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+
+    .typing-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .typing-caret {
+      width: 10px;
+      height: 20px;
+      border-radius: 999px;
+      background: var(--accent);
+      animation: blink 900ms steps(1, end) infinite;
+    }
+
+    .stream-track {
+      margin-top: 14px;
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(119, 87, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .stream-track span {
+      display: block;
+      width: 0%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--accent) 0%, #b09cff 100%);
+      transition: width 120ms linear;
+    }
+
+    .stream-steps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .stream-chip {
+      display: inline-flex;
+      align-items: center;
+      min-height: 32px;
+      padding: 0 10px;
+      border-radius: 999px;
+      background: rgba(119, 87, 255, 0.06);
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+      transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
+    }
+
+    .stream-chip.active {
+      background: rgba(119, 87, 255, 0.15);
+      color: var(--accent-strong);
+      transform: translateY(-1px);
+    }
+
+    .context-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: auto;
+    }
+
+    .context-card {
+      padding: 15px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(81, 69, 110, 0.08);
+      background: rgba(247, 244, 251, 0.9);
+    }
+
+    .context-card strong {
+      display: block;
+      font-size: 0.97rem;
+      letter-spacing: -0.03em;
+    }
+
+    .context-card p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.58;
+    }
+
+    .composer {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 4px;
+      padding: 12px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.94);
+    }
+
+    .composer-field {
+      flex: 1;
+      color: var(--muted);
+      font-size: 0.95rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .send-button {
+      width: 44px;
+      height: 44px;
+      flex: 0 0 44px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-strong) 100%);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 16px 24px rgba(97, 52, 255, 0.22);
+    }
+
+    .section {
+      padding: 34px 0;
+    }
+
+    .section-heading {
+      display: grid;
+      gap: 14px;
+      margin-bottom: 24px;
+      max-width: 780px;
+    }
+
+    .section-heading.small {
+      margin-bottom: 18px;
+    }
+
+    .section-kicker {
+      margin: 0;
+      color: var(--accent-strong);
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-family: "Sora", sans-serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1;
+      letter-spacing: -0.06em;
+    }
+
+    .section-heading p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.74;
+    }
+
+    .logo-row {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .logo-pill {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-height: 84px;
+      padding: 0 16px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px solid var(--border);
+      box-shadow: 0 16px 32px rgba(20, 17, 26, 0.05);
+      color: #3c344a;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .logo-icon {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: #f3f0f8;
+      color: #4e4560;
+    }
+
+    .logo-icon svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .feature-card {
+      position: relative;
+      min-height: 248px;
+      padding: 24px;
+      border-radius: 28px;
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.84) 0%, rgba(255, 255, 255, 0.7) 100%);
+      box-shadow: 0 18px 34px rgba(20, 17, 26, 0.06);
+      overflow: hidden;
+    }
+
+    .feature-card::after {
+      content: "";
+      position: absolute;
+      inset: auto -30px -80px auto;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(119, 87, 255, 0.16) 0%, transparent 72%);
+      pointer-events: none;
+    }
+
+    .feature-icon {
+      width: 54px;
+      height: 54px;
+      display: grid;
+      place-items: center;
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(119, 87, 255, 0.14), rgba(119, 87, 255, 0.08));
+      color: var(--accent-strong);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.68);
+    }
+
+    .feature-icon svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .feature-card h3 {
+      margin: 20px 0 10px;
+      font-family: "Sora", sans-serif;
+      font-size: 1.34rem;
+      line-height: 1.08;
+      letter-spacing: -0.05em;
+    }
+
+    .feature-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.72;
+    }
+
+    .feature-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .feature-tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 32px;
+      padding: 0 10px;
+      border-radius: 999px;
+      background: rgba(20, 17, 26, 0.05);
+      color: #40384e;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .cta-panel {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: center;
+      padding: 34px;
+      border-radius: 34px;
+      background:
+        radial-gradient(circle at 90% 20%, rgba(255, 255, 255, 0.14), transparent 26%),
+        linear-gradient(135deg, #191521 0%, #2f2453 100%);
+      color: #f7f4ff;
+      box-shadow: 0 24px 60px rgba(27, 20, 40, 0.24);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .cta-panel::after {
+      content: "";
+      position: absolute;
+      right: -80px;
+      bottom: -100px;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(190, 175, 255, 0.26) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .cta-copy {
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-copy .section-kicker {
+      color: rgba(232, 224, 255, 0.82);
+    }
+
+    .cta-copy h2 {
+      margin: 12px 0 14px;
+      font-family: "Sora", sans-serif;
+      font-size: clamp(2rem, 4vw, 3.35rem);
+      line-height: 0.96;
+      letter-spacing: -0.06em;
+    }
+
+    .cta-copy p {
+      margin: 0;
+      max-width: 42ch;
+      color: rgba(243, 239, 255, 0.74);
+      line-height: 1.74;
+    }
+
+    .cta-actions {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: 14px;
+      justify-items: start;
+    }
+
+    .button.light {
+      background: #ffffff;
+      color: #1d1830;
+      font-weight: 800;
+      box-shadow: 0 18px 34px rgba(0, 0, 0, 0.16);
+    }
+
+    .button.ghost {
+      border-color: rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06);
+      color: #f4f0ff;
+      font-weight: 700;
+    }
+
+    .mini-proof {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: rgba(243, 239, 255, 0.72);
+      font-size: 0.92rem;
+    }
+
+    .mini-proof::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: #c6b9ff;
+      box-shadow: 0 0 0 6px rgba(198, 185, 255, 0.12);
+    }
+
+    .site-footer {
+      padding: 18px 0 36px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .site-footer .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .site-footer a {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .header-cta:hover,
+    .button:hover {
+      transform: translateY(-2px);
+    }
+
+    .button.secondary:hover,
+    .header-cta:hover {
+      border-color: rgba(97, 52, 255, 0.24);
+      background: rgba(255, 255, 255, 0.86);
+    }
+
+    .button.primary:hover,
+    .button.light:hover {
+      box-shadow: 0 24px 36px rgba(97, 52, 255, 0.24);
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid rgba(97, 52, 255, 0.26);
+      outline-offset: 3px;
+    }
+
+    @keyframes pulse {
+      0% {
+        box-shadow: 0 0 0 0 var(--accent-glow);
+      }
+      70% {
+        box-shadow: 0 0 0 12px rgba(119, 87, 255, 0);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(119, 87, 255, 0);
+      }
+    }
+
+    @keyframes blink {
+      0%,
+      49% {
+        opacity: 1;
+      }
+      50%,
+      100% {
+        opacity: 0.2;
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .hero,
+      .cta-panel {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-copy h1 {
+        max-width: 12ch;
+      }
+
+      .logo-row,
+      .feature-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      .container {
+        width: min(var(--max-width), calc(100% - 20px));
+      }
+
+      .site-header {
+        padding-top: 18px;
+      }
+
+      .hero {
+        padding-top: 18px;
+        padding-bottom: 56px;
+      }
+
+      .preview-badge {
+        position: static;
+        margin: 0 0 12px auto;
+      }
+
+      .chat-panel {
+        min-height: 0;
+      }
+
+      .context-strip,
+      .logo-row,
+      .feature-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .bubble {
+        max-width: 100%;
+      }
+
+      .cta-panel {
+        padding: 26px;
+      }
+
+      .site-footer .container {
+        justify-content: flex-start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="#top" aria-label="Conversa AI">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Conversa AI</span>
+      </a>
+      <a class="header-cta" href="#try">Try Now</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero container">
+      <div class="hero-copy">
+        <div class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          <span>Minimal AI chatbot platform with live response streaming</span>
+        </div>
+        <h1>Turn every customer question into a calm conversation.</h1>
+        <p class="lead">
+          Launch a branded AI chatbot that handles support, sales, and onboarding with natural replies,
+          real-time streaming, and handoffs that feel effortless for your team.
+        </p>
+        <div class="hero-actions">
+          <a class="button primary" href="#try">Try Now</a>
+          <a class="button secondary" href="#capabilities">Explore Capabilities</a>
+        </div>
+        <div class="hero-trust" aria-label="Platform highlights">
+          <div class="trust-item"><strong>24/7</strong> always-on conversations</div>
+          <div class="trust-item"><strong>Instant</strong> streaming replies</div>
+          <div class="trust-item"><strong>Human-ready</strong> smart escalations</div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="preview-badge">Live response streaming</div>
+        <div class="preview-card">
+          <div class="preview-head">
+            <div class="window-dots" aria-hidden="true">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+            <div class="preview-status">
+              <span class="status-pulse" aria-hidden="true"></span>
+              <span>Agent online and answering</span>
+            </div>
+          </div>
+
+          <div class="chat-panel">
+            <div class="conversation-label">Website concierge</div>
+
+            <div class="chat-line user">
+              <div class="bubble user-bubble">
+                <p id="promptText">Can you onboard new users from our docs and CRM?</p>
+              </div>
+            </div>
+
+            <div class="chat-line assistant">
+              <div class="avatar" aria-hidden="true">AI</div>
+              <div class="bubble assistant-bubble">
+                <p class="stream-title">Response stream</p>
+                <p class="stream-text" id="streamText" aria-hidden="true"></p>
+                <span class="sr-only" id="streamTextAccessible"></span>
+                <div class="typing-row" aria-hidden="true">
+                  <span class="typing-caret"></span>
+                </div>
+                <div class="stream-track" aria-hidden="true">
+                  <span id="streamProgress"></span>
+                </div>
+                <div class="stream-steps" id="streamSteps" aria-hidden="true">
+                  <span class="stream-chip active">Grounding</span>
+                  <span class="stream-chip">Personalizing</span>
+                  <span class="stream-chip">Handoff ready</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="context-strip">
+              <article class="context-card">
+                <strong>Knowledge synced</strong>
+                <p>Pull answers from docs, FAQs, and product notes without adding extra steps.</p>
+              </article>
+              <article class="context-card">
+                <strong>Human handoff</strong>
+                <p>Escalate edge cases with a complete summary so your team can pick up instantly.</p>
+              </article>
+            </div>
+
+            <div class="composer" aria-hidden="true">
+              <div class="composer-field" id="composerValue">Ask about pricing, setup, support, or onboarding...</div>
+              <div class="send-button">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M5 12h14M13 4l8 8-8 8"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" aria-labelledby="integrations-title">
+      <div class="section-heading small">
+        <p class="section-kicker">Integrations</p>
+        <h2 id="integrations-title">Deploy the chatbot into the tools your team already trusts.</h2>
+      </div>
+
+      <div class="logo-row">
+        <div class="logo-pill">
+          <span class="logo-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M8 3h3v6H8zM13 8h6v3h-6zM13 13h3v6h-3zM5 13h6v3H5z" fill="currentColor"/>
+            </svg>
+          </span>
+          <span>Slack</span>
+        </div>
+        <div class="logo-pill">
+          <span class="logo-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M6 4h12v16H6z" stroke="currentColor" stroke-width="2"/>
+              <path d="M9 17V7l6 10V7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span>Notion</span>
+        </div>
+        <div class="logo-pill">
+          <span class="logo-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M12 3l1.8 6.2L20 12l-6.2 1.8L12 20l-1.8-6.2L4 12l6.2-1.8L12 3z" fill="currentColor"/>
+            </svg>
+          </span>
+          <span>Zapier</span>
+        </div>
+        <div class="logo-pill">
+          <span class="logo-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="3" fill="currentColor"/>
+              <path d="M12 5v4M19 12h-4M5 12h4M15.5 15.5l3 3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span>HubSpot</span>
+        </div>
+        <div class="logo-pill">
+          <span class="logo-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path
+                d="M7.5 16.5a4.5 4.5 0 1 1 1.7-8.66A5.5 5.5 0 0 1 19 10.5a4 4 0 1 1-.5 7.97H7.5z"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </span>
+          <span>Salesforce</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="capabilities" aria-labelledby="capabilities-title">
+      <div class="section-heading">
+        <p class="section-kicker">Capabilities</p>
+        <h2 id="capabilities-title">Minimal on the surface, packed with the AI features teams actually need.</h2>
+        <p>
+          The platform is designed to feel light and conversational while still handling retrieval,
+          personalization, and workflow automation behind the scenes.
+        </p>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M5 12h4l2-7 2 14 2-7h4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3>Streaming replies that feel immediate</h3>
+          <p>
+            Show progress as the assistant thinks, drafts, and finishes the answer so every exchange
+            feels alive instead of frozen.
+          </p>
+          <div class="feature-tags">
+            <span class="feature-tag">Token-by-token UI</span>
+            <span class="feature-tag">Typing states</span>
+          </div>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M12 4l7 4v8l-7 4-7-4V8l7-4z" stroke="currentColor" stroke-width="2"/>
+              <path d="M9 12h6M12 9v6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3>Context-aware answers across channels</h3>
+          <p>
+            Sync docs, product data, and CRM signals into one agent that answers accurately wherever
+            your users start the conversation.
+          </p>
+          <div class="feature-tags">
+            <span class="feature-tag">Docs + CRM sync</span>
+            <span class="feature-tag">Web and chat apps</span>
+          </div>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M7 7h10v10H7z" stroke="currentColor" stroke-width="2"/>
+              <path d="M12 3v4M12 17v4M3 12h4M17 12h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3>Automation without losing the human touch</h3>
+          <p>
+            Qualify leads, summarize threads, and route edge cases to the right person with handoff
+            notes your team can use right away.
+          </p>
+          <div class="feature-tags">
+            <span class="feature-tag">Smart escalation</span>
+            <span class="feature-tag">Lead capture</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section container" id="try" aria-labelledby="cta-title">
+      <div class="cta-panel">
+        <div class="cta-copy">
+          <p class="section-kicker">Start now</p>
+          <h2 id="cta-title">Build a chatbot people want to keep talking to.</h2>
+          <p>
+            Launch in minutes, connect your data, and let the assistant handle the first reply while
+            your team focuses on the conversations that need a human.
+          </p>
+        </div>
+        <div class="cta-actions">
+          <a class="button light" href="#">Try Now</a>
+          <a class="button ghost" href="#capabilities">See the platform</a>
+          <span class="mini-proof">Setup is lightweight. The experience feels premium from day one.</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>Conversa AI, a minimal platform for conversational products.</span>
+      <a href="#top">Back to top</a>
+    </div>
+  </footer>
+
+  <script>
+    const streamText = document.getElementById("streamText");
+    const streamTextAccessible = document.getElementById("streamTextAccessible");
+    const promptText = document.getElementById("promptText");
+    const streamProgress = document.getElementById("streamProgress");
+    const composerValue = document.getElementById("composerValue");
+    const streamSteps = Array.from(document.querySelectorAll("#streamSteps .stream-chip"));
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const demos = [
+      {
+        prompt: "Can you onboard new users from our docs and CRM?",
+        composer: "Pull in onboarding flows, launch checklist, and account context...",
+        response:
+          "Absolutely. I can welcome new users, answer setup questions from your docs, personalize guidance with CRM details, and hand complex cases to your team with a clean summary.",
+      },
+      {
+        prompt: "How would the bot handle a late-night refund request?",
+        composer: "Review the policy, reassure the customer, and collect the last details...",
+        response:
+          "It can explain policy in a calm tone, verify the customer context, gather missing order details, and create a ready-to-send handoff note before your team signs back in.",
+      },
+      {
+        prompt: "Can it qualify leads and notify sales in Slack?",
+        composer: "Capture buying signals, sync key notes, and alert the right teammate...",
+        response:
+          "Yes. The assistant can ask intent-based questions, score the conversation, save the lead context to your CRM, and post a structured alert into Slack the moment interest is clear.",
+      },
+    ];
+
+    let demoIndex = 0;
+    let textIndex = 0;
+    let typingTimer;
+    let nextDemoTimer;
+
+    function setActiveStep(progressRatio) {
+      streamSteps.forEach((step, index) => {
+        const shouldBeActive =
+          (index === 0 && progressRatio >= 0) ||
+          (index === 1 && progressRatio > 0.33) ||
+          (index === 2 && progressRatio > 0.72);
+
+        step.classList.toggle("active", shouldBeActive);
+      });
+    }
+
+    function applyDemoContent(demo, fullText) {
+      promptText.textContent = demo.prompt;
+      composerValue.textContent = demo.composer;
+      streamText.textContent = fullText;
+      streamTextAccessible.textContent = fullText;
+      const progressRatio = fullText.length / demo.response.length;
+      streamProgress.style.width = Math.max(progressRatio * 100, 4) + "%";
+      setActiveStep(progressRatio);
+    }
+
+    function startStreamingDemo() {
+      const demo = demos[demoIndex];
+
+      clearInterval(typingTimer);
+      clearTimeout(nextDemoTimer);
+      textIndex = 0;
+      applyDemoContent(demo, "");
+
+      typingTimer = setInterval(() => {
+        textIndex += 1;
+        const partialText = demo.response.slice(0, textIndex);
+        applyDemoContent(demo, partialText);
+
+        if (textIndex >= demo.response.length) {
+          clearInterval(typingTimer);
+          nextDemoTimer = setTimeout(() => {
+            demoIndex = (demoIndex + 1) % demos.length;
+            startStreamingDemo();
+          }, 2200);
+        }
+      }, 28);
+    }
+
+    if (prefersReducedMotion) {
+      applyDemoContent(demos[0], demos[0].response);
+      streamProgress.style.width = "100%";
+    } else {
+      startStreamingDemo();
+    }
+  </script>
+</body>
+</html>
